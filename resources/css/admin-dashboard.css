@@ -1,0 +1,363 @@
+/* Importação de fonte elegante */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;700&display=swap');
+
+/* --- Variáveis e Reset Básico --- */
+:root {
+    --color-primary: #FF4500; /* Laranja Vívido */
+    --color-secondary: #121212; /* Preto Escuro do fundo */
+    --color-background-light: #222; /* Fundo dos cards */
+    --color-text-light: #f5f5f5; /* Texto Branco/Claro */
+    --color-text-dark: #333333;
+    --transition-speed: 0.3s;
+
+    --sidebar-width-full: 250px;
+    --sidebar-width-icon: 80px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--color-secondary);
+    color: var(--color-text-light);
+}
+
+h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--color-primary);
+}
+
+/* --- Layout Principal --- */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar (Menu Lateral) --- */
+.sidebar {
+    width: var(--sidebar-width-full);
+    background-color: var(--color-background-light);
+    color: var(--color-text-light);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+    transition: width var(--transition-speed) ease-in-out;
+    overflow-x: hidden; /* Importante para o efeito de recolher */
+    z-index: 100;
+
+}
+
+/* Estado Minimizado */
+.sidebar.collapsed {
+    width: var(--sidebar-width-icon);
+}
+
+/* Header/Logo */
+.sidebar-header {
+    text-align: center;
+    padding: 0 10px 0px;
+    border-bottom: 1px solid rgba(255, 69, 0, 0.2);
+    margin-bottom: 50px;
+}
+
+.logo-full, .logo-min {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: var(--color-primary);
+    font-size: 1.8em;
+    letter-spacing: 2px;
+    transition: opacity var(--transition-speed);
+}
+
+.sidebar.collapsed .logo-full { display: none; }
+.logo-full { display: block; }
+.sidebar.collapsed .logo-min { display: block; }
+.logo-min { display: none; font-size: 1.5em; }
+
+
+/* Navegação */
+.sidebar-nav ul {
+    list-style: none;
+}
+
+.nav-item a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--color-text-light);
+    font-weight: 400;
+    white-space: nowrap;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.nav-item a:hover {
+    background-color: rgba(255, 69, 0, 0.1);
+    color: var(--color-primary);
+    border-left: 5px solid var(--color-primary);
+}
+
+.nav-item.active a {
+    background-color: rgba(255, 69, 0, 0.2);
+    color: var(--color-primary);
+    border-left: 5px solid var(--color-primary);
+}
+
+.nav-item i {
+    font-size: 1.4em;
+    min-width: 40px; /* Garante que os ícones fiquem alinhados */
+    text-align: center;
+}
+
+.nav-text {
+    margin-left: 10px;
+    opacity: 1;
+    transition: opacity var(--transition-speed);
+}
+
+/* Esconder texto no modo recolhido */
+.sidebar.collapsed .nav-text {
+    opacity: 0;
+    width: 0;
+    visibility: hidden;
+}
+
+/* Rodapé/Sair */
+.sidebar-footer {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 69, 0, 0.2);
+}
+.sidebar-footer > .nav-item {
+    color:white;
+}
+.sidebar-footer > .nav-item:hover {
+    background-color: rgba(255, 69, 0, 0.1);
+    color: var(--color-primary);
+    border-left: 5px solid var(--color-primary);
+}
+
+/* --- Conteúdo Principal (Main Content) --- */
+.main-content {
+    flex-grow: 1;
+    padding: 0; /* O header e as seções terão seu próprio padding */
+    transition: margin-left var(--transition-speed) ease-in-out;
+}
+
+/* Header do Conteúdo Principal */
+.main-header {
+    background-color: var(--color-background-light);
+    padding: 20px 5%;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.main-header h2 {
+    color: var(--color-text-light);
+    margin-bottom: 0;
+    font-size: 1.8em;
+    flex-grow: 1;
+    text-align: left;
+}
+
+.toggle-btn {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    font-size: 1.5em;
+    cursor: pointer;
+    margin-right: 20px;
+    transition: transform var(--transition-speed);
+}
+
+.toggle-btn:hover {
+    transform: scale(1.1);
+}
+
+/* --- Cards de Visão Geral --- */
+.dashboard-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 5%;
+    justify-content: space-between;
+}
+
+.card {
+    background-color: var(--color-background-light);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    flex: 1;
+    min-width: 250px;
+    max-width: 350px; /* Limite de tamanho */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 5px solid var(--color-primary);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(255, 69, 0, 0.5);
+}
+
+.card h3 {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    color: var(--color-text-light);
+}
+
+.card-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2em;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-top: 10px;
+}
+
+.card-icon {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2em;
+    color: rgba(255, 69, 0, 0.3);
+}
+
+/* Posicionamento do ícone */
+.card { position: relative; }
+
+/* --- Detalhes (Gráfico e Tabela) --- */
+.dashboard-details {
+    padding: 0 5% 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.details-chart, .details-table {
+    background-color: var(--color-background-light);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    flex: 1;
+    min-width: 350px;
+}
+
+.details-chart { min-height: 350px; }
+
+.details-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.details-table th, .details-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+.details-table th {
+    background-color: #333;
+    color: var(--color-primary);
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    font-weight: 700;
+}
+
+.status.paid { background-color: #28a745; color: white; } /* Verde */
+.status.pending { background-color: #ffc107; color: var(--color-text-dark); } /* Amarelo */
+
+.chart-placeholder {
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px dashed var(--color-primary);
+    color: var(--color-primary);
+    margin-top: 15px;
+}
+
+/* --- Responsividade (Media Queries) --- */
+
+/* Mobile e Tablet (Telas Menores que 992px) */
+@media (max-width: 992px) {
+
+    /* Padrão para Sidebar Minimizado */
+    .sidebar {
+        width: var(--sidebar-width-icon);
+    }
+
+    .sidebar:hover {
+        width: var(--sidebar-width-full);
+    }
+
+    /* Alterna para a visualização expandida/recolhida no clique */
+    .sidebar.active {
+        width: var(--sidebar-width-full);
+    }
+
+    .main-header {
+        padding: 20px 5%;
+    }
+
+    .dashboard-cards {
+        justify-content: center;
+    }
+
+    .card {
+        min-width: 300px;
+    }
+}
+
+/* Mobile (Telas Menores que 768px) */
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: fixed; /* Fixa o menu lateral */
+        height: 100%;
+        left: calc(var(--sidebar-width-icon) * -1); /* Esconde o menu 'fora' */
+        transition: left var(--transition-speed);
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .main-header {
+        justify-content: flex-start;
+    }
+
+    .main-header h2 {
+        font-size: 1.5em;
+    }
+
+    .dashboard-details {
+        justify-content: center;
+    }
+
+    .details-chart, .details-table {
+        min-width: 90%;
+    }
+}
+
+@media (max-width: 500px) {
+    .card {
+        max-width: 100%;
+    }
+}
